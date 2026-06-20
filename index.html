@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WhatsApp Bulk Messenger Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body.dark-mode .left-panel,
+        body.dark-mode .right-panel,
+        body.dark-mode .header {
+            background: #1e1e2e;
+            color: #eee;
+            border-color: #333;
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode .search-box,
+        body.dark-mode select {
+            background: #2a2a3a;
+            color: #eee;
+            border-color: #444;
+        }
+
+        body.dark-mode input:focus,
+        body.dark-mode textarea:focus,
+        body.dark-mode select:focus {
+            border-color: #25D366;
+        }
+
+        body.dark-mode table {
+            color: #eee;
+        }
+
+        body.dark-mode th {
+            background: #2a2a3a;
+            color: #ccc;
+        }
+
+        body.dark-mode td {
+            border-bottom-color: #333;
+        }
+
+        body.dark-mode .modal-content {
+            background: #1e1e2e;
+            color: #eee;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 {
+            color: #075e54;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.dark-mode h1 {
+            color: #25D366;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 90px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 25px;
+        }
+
+        .left-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: fit-content;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #25D366;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .section-title {
+            color: #eee;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        body.dark-mode label {
+            color: #ccc;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #25D366;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(7, 94, 84, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        }
+
+        .right-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            min-width: 200px;
+        }
+
+        .toolbar button {
+            width: auto;
+            margin-bottom: 0;
+            padding: 10px 15px;
+            font-size: 12px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .filter-chip {
+            background: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        body.dark-mode .filter-chip {
+            background: #2a2a3a;
+            color: #ccc;
+        }
+
+        .filter-chip:hover {
+            background: #25D366;
+            color: white;
+        }
+
+        .filter-chip.active {
+            background: #25D366;
+            color: white;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 550px;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 12px 10px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            font-weight: 600;
+            color: #555;
+            z-index: 10;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-sent {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            width: auto;
+            margin-bottom: 0;
+            padding: 4px 10px;
+            font-size: 11px;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            margin: 2px;
+            cursor: pointer;
+        }
+
+        .tag:hover {
+            opacity: 0.8;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: none;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 30px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 10px;
+            text-align: center;
+            line-height: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            transition: width 0.3s;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 25px;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 20px;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            color: #999;
+            width: auto;
+            padding: 0;
+            margin: 0;
+        }
+
+        .close-modal:hover {
+            color: #333;
+            transform: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+            font-size: 14px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .dashboard-stats {
+            padding: 10px;
+        }
+
+        .dashboard-stats h3 {
+            margin: 15px 0 10px 0;
+            color: #075e54;
+        }
+
+        .log-entry {
+            padding: 8px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 12px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        body.dark-mode .warning-box {
+            background: #2a2a3a;
+            border-left-color: #ffc107;
+            color: #ffc107;
+        }
+
+        .config-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .config-input label {
+            width: 120px;
+            margin-bottom: 0;
+        }
+
+        .config-input input {
+            flex: 1;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .toolbar {
+                flex-direction: column;
+            }
+            
+            .stat-card {
+                min-width: 70px;
+                padding: 8px 12px;
+            }
+            
+            .stat-number {
+                font-size: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #25D366;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💬 WhatsApp Bulk Messenger Pro</h1>
+            <div class="header-actions">
+                <button onclick="toggleDarkMode()" style="width: auto; background: #333;">🌙 Dark Mode</button>
+                <button onclick="showDashboard()" style="width: auto;" class="btn-info">📊 Dashboard</button>
+                <button onclick="showSettings()" style="width: auto;" class="btn-secondary">⚙️ Settings</button>
+                <button onclick="sendTestEmail()" style="width: auto;" class="btn-success">📧 Test Email</button>
+            </div>
+            <div class="stats" id="stats">
+                <div class="stat-card" onclick="filterByStatus('all')">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-card" onclick="filterByStatus('Pending')">
+                    <div class="stat-number" id="pendingCount">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card" onclick="filterByStatus('Sent')">
+                    <div class="stat-number" id="sentCount">0</div>
+                    <div class="stat-label">Sent</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="warning-box">
+                    ⚠️ <strong>Important:</strong> Make sure you're logged into <a href="https://web.whatsapp.com" target="_blank">WhatsApp Web</a> before sending messages. Tabs will open one by one - you'll need to click send manually.
+                </div>
+
+                <div class="section-title">➕ Add Single Contact</div>
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName" placeholder="Enter company name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phoneNumber" placeholder="e.g., 9876543210 or 919876543210">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="contact@company.com">
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="city" placeholder="City">
+                </div>
+                <div class="form-group">
+                    <label>Industry</label>
+                    <input type="text" id="industry" placeholder="e.g., Technology, Retail">
+                </div>
+                <div class="form-group">
+                    <label>Tags (comma-separated)</label>
+                    <input type="text" id="tags" placeholder="e.g., hot-lead, follow-up">
+                </div>
+                <button onclick="addSingleContact()">Add Contact</button>
+
+                <div class="section-title" style="margin-top: 20px;">📋 Bulk Import</div>
+                <div class="form-group">
+                    <label>Paste contacts (Format: Company, Phone, Email, City, Industry, Tags)</label>
+                    <textarea id="bulkData" rows="4" placeholder="Example:&#10;ABC Corp, 9876543210, info@abc.com, Mumbai, Technology, hot-lead&#10;XYZ Ltd, 9876543211, contact@xyz.com, Delhi, Retail, follow-up"></textarea>
+                </div>
+                <button onclick="bulkImport()" class="btn-secondary">Import Bulk Contacts</button>
+                <button onclick="importCSVFile()" class="btn-secondary">📁 Import CSV File</button>
+
+                <div class="section-title" style="margin-top: 20px;">📝 Message Templates</div>
+                <div class="form-group">
+                    <select id="templateSelect" onchange="loadTemplateContent()">
+                        <option value="">Select Template</option>
+                    </select>
+                    <button onclick="openTemplateEditor()" style="margin-top: 8px;">💾 Save as Template</button>
+                    <button onclick="refreshTemplates()" style="margin-top: 4px;" class="btn-info">🔄 Refresh</button>
+                </div>
+                <div class="form-group">
+                    <label>Message Preview</label>
+                    <div id="messagePreview" style="background: #f5f5f5; padding: 10px; border-radius: 10px; font-size: 11px; max-height: 150px; overflow-y: auto; font-family: monospace;"></div>
+                </div>
+
+                <div class="section-title" style="margin-top: 20px;">⚡ Actions</div>
+                <div id="progressContainer" class="progress-container">
+                    <div id="progressBar" class="progress-bar">0%</div>
+                </div>
+                <button onclick="prepareAndSend()" class="btn-success" id="sendAllBtn">📤 Send All Messages</button>
+                <button onclick="stopSending()" class="btn-danger">⏹️ Stop Sending</button>
+                <button onclick="resetAll()" class="btn-warning">🔄 Reset All to Pending</button>
+                <button onclick="exportData()">📥 Export to CSV</button>
+                <button onclick="deleteAllContacts()" class="btn-secondary">🗑️ Delete All Contacts</button>
+                <button onclick="clearActivityLog()" class="btn-info">🧹 Clear Activity Log</button>
+
+                <div class="batch-actions">
+                    <div class="section-title">🏷️ Quick Filters</div>
+                    <div id="tagFilters" class="filter-buttons"></div>
+                    <div id="industryFilters" class="filter-buttons"></div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="section-title">
+                    📇 Contact List
+                    <span style="font-size: 12px; font-weight: normal;" id="contactCount"></span>
+                </div>
+                <div class="toolbar">
+                    <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search..." onkeyup="filterContacts()">
+                    <button onclick="filterContacts()" style="width: auto;">Search</button>
+                    <button onclick="clearFilters()" style="width: auto;" class="btn-secondary">Clear</button>
+                    <button onclick="exportFiltered()" style="width: auto;" class="btn-info">Export</button>
+                    <button onclick="sendFiltered()" style="width: auto;" class="btn-success">Send Filtered</button>
+                </div>
+                <div class="filter-buttons" id="statusFilters">
+                    <span class="filter-chip active" data-status="all" onclick="setStatusFilter('all')">All</span>
+                    <span class="filter-chip" data-status="Pending" onclick="setStatusFilter('Pending')">Pending</span>
+                    <span class="filter-chip" data-status="Sent" onclick="setStatusFilter('Sent')">Sent</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+                                <th>Company</th>
+                                <th>Phone</th>
+                                <th>City</th>
+                                <th>Tags</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactsBody">
+                            <tr><td colspan="7" class="loading">Loading contacts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Modal -->
+    <div id="templateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💾 Save Template</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Template Name</label>
+                <input type="text" id="templateName" placeholder="e.g., Business Proposal">
+            </div>
+            <div class="form-group">
+                <label>Message Content</label>
+                <textarea id="templateContent" rows="12" placeholder="Write your message..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Variables:</label>
+                <div style="font-size: 12px; color: #25D366;">
+                    {company_name} - Company Name<br>
+                    {city} - City | {industry} - Industry<br>
+                    {your_name} - Your Name | {your_company} - Your Company<br>
+                    {your_phone} - Your Phone | {date} - Date | {time} - Time
+                </div>
+            </div>
+            <button onclick="saveTemplate()">Save Template</button>
+            <button onclick="closeModal()" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Modal -->
+    <div id="dashboardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📊 Dashboard</h3>
+                <button class="close-modal" onclick="closeDashboard()">&times;</button>
+            </div>
+            <div id="dashboardContent">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ Settings</h3>
+                <button class="close-modal" onclick="closeSettings()">&times;</button>
+            </div>
+            <div id="settingsContent">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✏️ Edit Contact</h3>
+                <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            </div>
+            <input type="hidden" id="editContactId">
+            <div class="form-group"><label>Company Name</label><input type="text" id="editCompanyName"></div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" id="editPhoneNumber"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="editEmail"></div>
+            <div class="form-group"><label>City</label><input type="text" id="editCity"></div>
+            <div class="form-group"><label>Industry</label><input type="text" id="editIndustry"></div>
+            <div class="form-group"><label>Tags</label><input type="text" id="editTags"></div>
+            <button onclick="saveEditContact()">Save</button>
+            <button onclick="closeEditModal()" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        let allContacts = [], allTemplates = [], sending = false, sendIndex = 0, timeout = null;
+        let currentFilter = 'all', currentSearch = '', messagesToSend = [], selected = new Set();
+
+        const DEFAULT_TEMPLATE = `Hello {company_name},
+
+This is {your_name} from {your_company}. I help businesses leverage AI and automation to improve efficiency and growth.
+
+My services include:
+✅ Custom AI Chatbots
+✅ Business Process Automation
+✅ Smart CRM Systems
+✅ AI Calling Agents
+
+I've helped 50+ businesses reduce costs and increase efficiency.
+
+Would you be open to a quick 10-minute demo?
+
+Best regards,
+{your_name}
+{your_phone}`;
+
+        window.onload = function() {
+            loadContacts(); loadTemplates(); updateStats(); loadTagFilters(); loadIndustryFilters(); loadConfig();
+            if (localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark-mode');
+            document.getElementById('templateSelect').innerHTML = '<option value="">Select Template</option>';
+        };
+
+        function showToast(msg, isErr = false) {
+            let toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.backgroundColor = isErr ? '#dc3545' : '#28a745';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function loadContacts() {
+            google.script.run.withSuccessHandler(c => { allContacts = c; renderContacts(); updateStats(); }).getAllContacts();
+        }
+
+        function renderContacts() {
+            let filtered = allContacts.filter(c => (currentFilter === 'all' || c.sentStatus === currentFilter) &&
+                (!currentSearch || c.companyName.toLowerCase().includes(currentSearch) || c.phoneNumber.includes(currentSearch) || (c.tags && c.tags.toLowerCase().includes(currentSearch))));
+            
+            if (!filtered.length) { document.getElementById('contactsBody').innerHTML = '<tr><td colspan="7" class="empty-state">No contacts found</td></tr>'; return; }
+            
+            document.getElementById('contactsBody').innerHTML = filtered.map(c => `
+                <tr>
+                    <td><input type="checkbox" class="contact-check" data-id="${c.id}" onchange="toggleSelect('${c.id}')" ${selected.has(c.id) ? 'checked' : ''}></td>
+                    <td><strong>${escapeHtml(c.companyName)}</strong><br><small>${escapeHtml(c.industry || '')}</small></td>
+                    <td>${escapeHtml(c.phoneNumber)}<br><small>${escapeHtml(c.email || '')}</small></td>
+                    <td>${escapeHtml(c.city || '-')}</td>
+                    <td>${c.tags ? c.tags.split(',').map(t => `<span class="tag" onclick="searchByTag('${escapeHtml(t.trim())}')">${escapeHtml(t.trim())}</span>`).join('') : '-'}</td>
+                    <td><span class="status-badge ${c.sentStatus === 'Sent' ? 'status-sent' : 'status-pending'}">${c.sentStatus}</span></td>
+                    <td class="action-buttons">
+                        <button class="send-btn" onclick="sendSingle('${c.id}')">Send</button>
+                        <button class="edit-btn" onclick="openEdit('${c.id}')">Edit</button>
+                        <button class="delete-btn" onclick="deleteContact('${c.id}')">Del</button>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('contactCount').innerHTML = `(${filtered.length} of ${allContacts.length})`;
+        }
+
+        function escapeHtml(t) { if (!t) return ''; const div = document.createElement('div'); div.textContent = t; return div.innerHTML; }
+        function filterContacts() { currentSearch = document.getElementById('searchInput').value.toLowerCase(); renderContacts(); }
+        function clearFilters() { document.getElementById('searchInput').value = ''; currentSearch = ''; currentFilter = 'all'; document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active')); document.querySelector('[data-status="all"]').classList.add('active'); renderContacts(); }
+        function setStatusFilter(s) { currentFilter = s; document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active')); document.querySelector(`[data-status="${s}"]`).classList.add('active'); renderContacts(); }
+        function filterByStatus(s) { setStatusFilter(s); }
+        function searchByTag(t) { document.getElementById('searchInput').value = t; filterContacts(); }
+        function toggleSelect(id) { selected.has(id) ? selected.delete(id) : selected.add(id); document.getElementById('selectAll').checked = selected.size === document.querySelectorAll('.contact-check').length; }
+        function toggleSelectAll() { let checks = document.querySelectorAll('.contact-check'); checks.forEach(c => { c.checked = document.getElementById('selectAll').checked; if (c.checked) selected.add(c.dataset.id); else selected.delete(c.dataset.id); }); }
+        
+        function addSingleContact() {
+            let c = { companyName: document.getElementById('companyName').value.trim(), phoneNumber: document.getElementById('phoneNumber').value.trim(), email: document.getElementById('email').value.trim(), city: document.getElementById('city').value.trim(), industry: document.getElementById('industry').value.trim(), tags: document.getElementById('tags').value.trim() };
+            if (!c.companyName || !c.phoneNumber) { showToast('Fill required fields', true); return; }
+            google.script.run.withSuccessHandler(r => { if(r.success) { showToast('Contact added'); loadContacts(); document.getElementById('companyName').value = ''; document.getElementById('phoneNumber').value = ''; document.getElementById('email').value = ''; document.getElementById('city').value = ''; document.getElementById('industry').value = ''; document.getElementById('tags').value = ''; } else showToast(r.message, true); }).addContact(c);
+        }
+
+        function bulkImport() {
+            let data = document.getElementById('bulkData').value.trim();
+            if (!data) { showToast('Paste contact data', true); return; }
+            let contacts = data.split('\n').map(l => { let p = l.split(',').map(x=>x.trim()); return p.length>=2 && p[0] && p[1] ? { companyName: p[0], phoneNumber: p[1], email: p[2]||'', city: p[3]||'', industry: p[4]||'', tags: p[5]||'' } : null; }).filter(c=>c);
+            if (!contacts.length) { showToast('No valid contacts', true); return; }
+            google.script.run.withSuccessHandler(r => { showToast(r.message); loadContacts(); document.getElementById('bulkData').value = ''; }).bulkAddContacts(contacts);
+        }
+
+        function importCSVFile() { let inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.csv'; inp.onchange = e => { let f = e.target.files[0]; let r = new FileReader(); r.onload = ev => google.script.run.withSuccessHandler(res => { showToast(res.message); loadContacts(); }).importFromCSV(ev.target.result); r.readAsText(f); }; inp.click(); }
+        function deleteContact(id) { if(confirm('Delete?')) google.script.run.withSuccessHandler(() => { showToast('Deleted'); loadContacts(); }).deleteContact(id); }
+        function deleteAllContacts() { if(confirm('Delete ALL?')) google.script.run.withSuccessHandler(() => { showToast('All deleted'); loadContacts(); }).deleteAllContacts(); }
+        function resetAll() { if(confirm('Reset all to pending?')) google.script.run.withSuccessHandler(() => { showToast('Reset'); loadContacts(); }).resetAllToPending(); }
+        function exportData() { google.script.run.withSuccessHandler(r => { if(r.success) { let a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(r.csv); a.download = `contacts_${new Date().toISOString().split('T')[0]}.csv`; a.click(); showToast('Exported'); } }).exportToCSV(); }
+        function exportFiltered() { let filtered = allContacts.filter(c => (currentFilter === 'all' || c.sentStatus === currentFilter) && (!currentSearch || c.companyName.toLowerCase().includes(currentSearch))); let csv = ['Company,Phone,Email,City,Industry,Tags,Status']; filtered.forEach(c => csv.push(`"${c.companyName}",${c.phoneNumber},"${c.email || ''}","${c.city || ''}","${c.industry || ''}","${c.tags || ''}",${c.sentStatus}`)); let a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv.join('\n')); a.download = `filtered_${new Date().toISOString().split('T')[0]}.csv`; a.click(); showToast('Exported'); }
+        function clearActivityLog() { if(confirm('Clear logs?')) google.script.run.withSuccessHandler(() => showToast('Log cleared')).clearActivityLog(); }
+        function updateStats() { google.script.run.withSuccessHandler(s => { document.getElementById('totalCount').innerHTML = s.total; document.getElementById('pendingCount').innerHTML = s.pending; document.getElementById('sentCount').innerHTML = s.sent; }).getStats(); }
+        
+        function loadTemplates() {
+            google.script.run.withSuccessHandler(t => { allTemplates = t; let sel = document.getElementById('templateSelect'); sel.innerHTML = '<option value="">Select Template</option>'; t.forEach(tm => sel.innerHTML += `<option value="${tm.id}">${escapeHtml(tm.name)} (${tm.usageCount||0})</option>`); if(t.length) sel.value = t[0].id; loadTemplateContent(); }).getAllTemplates();
+        }
+        function refreshTemplates() { loadTemplates(); showToast('Templates refreshed'); }
+        function loadTemplateContent() { let id = document.getElementById('templateSelect').value; let preview = document.getElementById('messagePreview'); if(!id) { preview.innerHTML = DEFAULT_TEMPLATE.replace(/\n/g,'<br>').substring(0,500); return; } let t = allTemplates.find(x=>x.id===id); if(t) preview.innerHTML = t.content.replace(/\n/g,'<br>').substring(0,500)+(t.content.length>500?'...':''); }
+        function openTemplateEditor() { document.getElementById('templateModal').style.display = 'block'; document.getElementById('templateContent').value = DEFAULT_TEMPLATE; document.getElementById('templateName').value = ''; }
+        function saveTemplate() { let name = document.getElementById('templateName').value.trim(), content = document.getElementById('templateContent').value.trim(); if(!name||!content) { showToast('Fill all fields', true); return; } google.script.run.withSuccessHandler(r => { if(r.success) { showToast('Template saved'); closeModal(); loadTemplates(); } }).saveTemplate({name,content}); }
+        function deleteTemplate(id) { if(confirm('Delete template?')) google.script.run.withSuccessHandler(() => { showToast('Deleted'); loadTemplates(); }).deleteTemplate(id); }
+        function closeModal() { document.getElementById('templateModal').style.display = 'none'; }
+        
+        function prepareAndSend() {
+            let targets = selected.size ? allContacts.filter(c=>selected.has(c.id)) : (currentFilter!=='all' ? allContacts.filter(c=>c.sentStatus===currentFilter) : allContacts);
+            targets = targets.filter(c=>c.sentStatus!=='Sent');
+            if(!targets.length) { showToast('No pending contacts', true); return; }
+            let tid = document.getElementById('templateSelect').value;
+            if(!tid) { showToast('Select template', true); return; }
+            google.script.run.withSuccessHandler(r => { if(r.success) { messagesToSend = r.messages; startSending(); } else showToast(r.message, true); }).prepareMessages(targets.map(c=>c.id), tid, null);
+        }
+        function sendFiltered() { prepareAndSend(); }
+        
+        function startSending() {
+            if(!messagesToSend.length) return;
+            if(sending) { showToast('Already sending', true); return; }
+            if(confirm(`Send ${messagesToSend.length} messages?\nTabs will open with 5s delay.\nMake sure you're logged into WhatsApp Web!`)) {
+                sending = true; sendIndex = 0;
+                document.getElementById('progressContainer').style.display = 'block';
+                document.getElementById('sendAllBtn').disabled = true;
+                sendNext();
+            }
+        }
+        
+        function sendNext() {
+            if(sendIndex >= messagesToSend.length) { completeSending(); return; }
+            let msg = messagesToSend[sendIndex];
+            let pct = Math.round((sendIndex/messagesToSend.length)*100);
+            document.getElementById('progressBar').style.width = pct+'%';
+            document.getElementById('progressBar').innerHTML = pct+'%';
+            document.getElementById('sendAllBtn').innerHTML = `⏳ Sending... (${pct}%)`;
+            
+            let phone = msg.phoneNumber.replace(/\D/g,'');
+            if(phone.length === 10) phone = '91'+phone;
+            let url = `https://web.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg.message)}`;
+            let win = window.open(url,'_blank');
+            if(!win) { showToast('Popup blocked! Allow popups', true); stopSending(); return; }
+            
+            showToast(`Opening ${sendIndex+1}/${messagesToSend.length}: ${msg.companyName}`);
+            timeout = setTimeout(() => {
+                google.script.run.withSuccessHandler(() => { loadContacts(); updateStats(); }).updateSentStatus(msg.contactId, 'Sent');
+                sendIndex++;
+                sendNext();
+            }, 5000);
+        }
+        
+        function completeSending() {
+            sending = false; messagesToSend = [];
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('sendAllBtn').disabled = false;
+            document.getElementById('sendAllBtn').innerHTML = '📤 Send All Messages';
+            showToast(`Completed! Sent ${sendIndex} messages.`);
+            loadContacts(); updateStats(); selected.clear();
+        }
+        
+        function stopSending() { if(timeout) clearTimeout(timeout); sending = false; completeSending(); showToast('Stopped'); }
+        
+        function sendSingle(id) {
+            let c = allContacts.find(x=>x.id===id);
+            if(c.sentStatus === 'Sent') { showToast('Already sent', true); return; }
+            let tid = document.getElementById('templateSelect').value;
+            if(!tid) { showToast('Select template', true); return; }
+            google.script.run.withSuccessHandler(r => { if(r.success && r.messages.length) { let msg = r.messages[0]; let phone = msg.phoneNumber.replace(/\D/g,''); if(phone.length===10) phone='91'+phone; window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg.message)}`,'_blank'); setTimeout(() => { google.script.run.updateSentStatus(id,'Sent'); loadContacts(); updateStats(); showToast(`Opened for ${c.companyName}`); }, 3000); } else showToast(r.message, true); }).prepareMessages([id], tid, null);
+        }
+        
+        function openEdit(id) { let c = allContacts.find(x=>x.id===id); if(c) { document.getElementById('editContactId').value=c.id; document.getElementById('editCompanyName').value=c.companyName; document.getElementById('editPhoneNumber').value=c.phoneNumber; document.getElementById('editEmail').value=c.email||''; document.getElementById('editCity').value=c.city||''; document.getElementById('editIndustry').value=c.industry||''; document.getElementById('editTags').value=c.tags||''; document.getElementById('editModal').style.display='block'; } }
+        function saveEditContact() { let id = document.getElementById('editContactId').value; let updates = { companyName: document.getElementById('editCompanyName').value.trim(), phoneNumber: document.getElementById('editPhoneNumber').value.trim(), email: document.getElementById('editEmail').value.trim(), city: document.getElementById('editCity').value.trim(), industry: document.getElementById('editIndustry').value.trim(), tags: document.getElementById('editTags').value.trim() }; if(!updates.companyName||!updates.phoneNumber) { showToast('Required fields missing', true); return; } google.script.run.withSuccessHandler(() => { showToast('Updated'); closeEditModal(); loadContacts(); }).updateContact(id, updates); }
+        function closeEditModal() { document.getElementById('editModal').style.display='none'; }
+        
+        function loadTagFilters() { google.script.run.withSuccessHandler(t => { let div = document.getElementById('tagFilters'); if(div && t.length) div.innerHTML = t.map(tg => `<span class="filter-chip" onclick="searchByTag('${escapeHtml(tg)}')">🏷️ ${escapeHtml(tg)}</span>`).join(''); }).getUniqueTags(); }
+        function loadIndustryFilters() { google.script.run.withSuccessHandler(i => { let div = document.getElementById('industryFilters'); if(div && i.length) div.innerHTML = i.map(ind => `<span class="filter-chip" onclick="searchByTag('${escapeHtml(ind)}')">🏢 ${escapeHtml(ind)}</span>`).join(''); }).getUniqueIndustries(); }
+        
+        function showDashboard() {
+            document.getElementById('dashboardModal').style.display='block';
+            google.script.run.withSuccessHandler(d => {
+                google.script.run.withSuccessHandler(e => {
+                    document.getElementById('dashboardContent').innerHTML = `
+                        <div class="dashboard-stats">
+                            <h3>📈 Statistics</h3>
+                            <p>Total: ${d.stats.total} | Sent: ${d.stats.sent} | Pending: ${d.stats.pending}</p>
+                            <h3>📧 Email Status</h3>
+                            <p>Admin: ${e.adminEmail}</p>
+                            <p>Daily Report: ${e.hasDailyReport ? '✅ Active (6 PM)' : '❌ Off'}</p>
+                            <p>Weekly Report: ${e.hasWeeklyReport ? '✅ Active (Mon 9 AM)' : '❌ Off'}</p>
+                            <button onclick="setupDailyReport()" class="btn-info">Setup Daily Report</button>
+                            <button onclick="setupWeeklyReport()" class="btn-info">Setup Weekly Report</button>
+                            <button onclick="removeAllTriggers()" class="btn-danger">Remove All Triggers</button>
+                            <h3>📝 Templates</h3>
+                            ${d.templates.map(t => `<div><strong>${escapeHtml(t.name)}</strong> (${t.usageCount||0} uses) <button onclick="deleteTemplate('${t.id}')" style="width:auto;padding:2px 8px;float:right;">Delete</button><div style="font-size:11px">${escapeHtml(t.content.substring(0,100))}...</div></div>`).join('')}
+                            <h3>📋 Recent Activity</h3>
+                            ${d.recentActivity.slice(0,10).map(l => `<div class="log-entry"><small>${new Date(l.timestamp).toLocaleString()}</small><br><b>${escapeHtml(l.action)}</b>: ${escapeHtml(l.details)}</div>`).join('')}
+                        </div>`;
+                }).getEmailStatus();
+            }).getDashboardData();
+        }
+        function closeDashboard() { document.getElementById('dashboardModal').style.display='none'; }
+        
+        function showSettings() {
+            document.getElementById('settingsModal').style.display='block';
+            google.script.run.withSuccessHandler(c => {
+                document.getElementById('settingsContent').innerHTML = `
+                    <div class="config-input"><label>Your Name:</label><input type="text" id="setName" value="${escapeHtml(c['Your Name']||'')}"></div>
+                    <div class="config-input"><label>Your Company:</label><input type="text" id="setCompany" value="${escapeHtml(c['Your Company']||'')}"></div>
+                    <div class="config-input"><label>Your Phone:</label><input type="text" id="setPhone" value="${escapeHtml(c['Your Phone']||'')}"></div>
+                    <div class="config-input"><label>Country Code:</label><input type="text" id="setCode" value="${escapeHtml(c['Default Country Code']||'91')}"></div>
+                    <div class="config-input"><label>Admin Email:</label><input type="email" id="setEmail" value="${escapeHtml(c['Admin Email']||'arveharshil@gmail.com')}"></div>
+                    <div class="config-input"><label>Send Notifications:</label><select id="setNotify"><option ${c['Send Email Notifications']==='Yes'?'selected':''}>Yes</option><option ${c['Send Email Notifications']!=='Yes'?'selected':''}>No</option></select></div>
+                    <button onclick="saveSettings()">Save Settings</button>
+                    <button onclick="closeSettings()" class="btn-secondary">Cancel</button>
+                `;
+            }).getConfig();
+        }
+        function saveSettings() {
+            let updates = [
+                {setting:'Your Name', value:document.getElementById('setName').value},
+                {setting:'Your Company', value:document.getElementById('setCompany').value},
+                {setting:'Your Phone', value:document.getElementById('setPhone').value},
+                {setting:'Default Country Code', value:document.getElementById('setCode').value},
+                {setting:'Admin Email', value:document.getElementById('setEmail').value},
+                {setting:'Send Email Notifications', value:document.getElementById('setNotify').value}
+            ];
+            let done=0; updates.forEach(u=>{ google.script.run.withSuccessHandler(()=>{ done++; if(done===updates.length){ showToast('Settings saved'); closeSettings(); loadConfig(); } }).updateConfig(u.setting, u.value); });
+        }
+        function closeSettings() { document.getElementById('settingsModal').style.display='none'; }
+        
+        function loadConfig() { google.script.run.withSuccessHandler(c => { window.config = c; }).getConfig(); }
+        function sendTestEmail() { showToast('Sending test email...'); google.script.run.withSuccessHandler(r => { if(r.success) showToast('Test email sent! Check inbox'); else showToast('Failed', true); }).sendTestEmail(); }
+        function setupDailyReport() { if(confirm('Schedule daily report at 6 PM?')) google.script.run.withSuccessHandler(r => { if(r.success) showToast('Daily report scheduled'); }).setupDailyReport(); }
+        function setupWeeklyReport() { if(confirm('Schedule weekly report Monday 9 AM?')) google.script.run.withSuccessHandler(r => { if(r.success) showToast('Weekly report scheduled'); }).setupWeeklyReport(); }
+        function removeAllTriggers() { if(confirm('Remove all email triggers?')) google.script.run.withSuccessHandler(r => { if(r.success) showToast('Triggers removed'); }).removeAllTriggers(); }
+        
+        function toggleDarkMode() { document.body.classList.toggle('dark-mode'); localStorage.setItem('darkMode', document.body.classList.contains('dark-mode')); }
+        window.onbeforeunload = () => sending ? 'Sending in progress. Leave?' : null;
+    </script>
+</body>
+</html>
